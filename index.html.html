@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafiz Sweets & Bakers — Bazar Kachehri Rd, Mandi Bahauddin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon: #7A2331;
+    --maroon-dark: #5C1A24;
+    --gold: #C89B3C;
+    --cream: #F3E9D7;
+    --card: #FBF7EF;
+    --ink: #2A211C;
+    --ink-soft: #6B5D50;
+    --line: #E3D5B8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.brand{
+    font-family:'Fraunces', serif;
+    margin:0;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(243,233,215,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{font-size:22px; font-weight:600; color:var(--maroon-dark); letter-spacing:0.2px;}
+  .brand span{color:var(--gold);}
+  .nav-links{display:flex; gap:28px; font-size:15px;}
+  .nav-links a{text-decoration:none; color:var(--ink); padding-bottom:2px; border-bottom:1px solid transparent; transition:border-color .15s ease;}
+  .nav-links a:hover{border-color:var(--maroon);}
+  .nav-cta{
+    background:var(--maroon); color:#fff; padding:9px 18px; border-radius:8px;
+    font-size:14px; font-weight:500; text-decoration:none; white-space:nowrap;
+    transition:background .15s ease;
+  }
+  .nav-cta:hover{background:var(--maroon-dark);}
+  .menu-toggle{display:none; background:none; border:none; font-size:26px; color:var(--maroon-dark); cursor:pointer;}
+
+  /* hero */
+  .hero{
+    padding:76px 0 64px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  .hero-eyebrow{
+    color:var(--maroon); font-size:14px; font-weight:500; margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:48px; font-weight:600; line-height:1.12; color:var(--ink);
+    max-width:11ch;
+  }
+  .hero p{
+    margin-top:18px; color:var(--ink-soft); font-size:17px; max-width:44ch;
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:30px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--maroon); color:#fff; padding:14px 26px; border-radius:9px;
+    text-decoration:none; font-weight:500; font-size:15px; display:inline-flex; align-items:center; gap:9px;
+    box-shadow:0 6px 16px rgba(122,35,49,0.25);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary:hover{background:var(--maroon-dark); transform:translateY(-1px);}
+  .btn-secondary{
+    border:1px solid var(--maroon); color:var(--maroon); padding:14px 26px; border-radius:9px;
+    text-decoration:none; font-weight:500; font-size:15px;
+  }
+  .hero-art{
+    position:relative; aspect-ratio:1/1; border-radius:18px; overflow:hidden;
+    background:linear-gradient(160deg, var(--maroon) 0%, var(--maroon-dark) 60%);
+    opacity:0; animation:rise .8s ease forwards .1s;
+  }
+  @keyframes rise{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+  .hero-art svg{width:100%; height:100%;}
+
+  /* trust strip */
+  .strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:18px 0;
+  }
+  .strip .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:14px; color:var(--ink-soft);}
+  .strip strong{color:var(--ink); font-weight:600;}
+
+  /* section heading */
+  .section{padding:70px 0;}
+  .section-head{max-width:60ch; margin-bottom:38px;}
+  .section-head .kicker{color:var(--maroon); font-size:14px; font-weight:500; margin-bottom:8px;}
+  .section-head h2{font-size:32px; font-weight:600;}
+  .section-head p{color:var(--ink-soft); margin-top:10px; font-size:15.5px;}
+
+  /* category tabs */
+  .tabs{display:flex; gap:10px; margin-bottom:30px; flex-wrap:wrap;}
+  .tab{
+    padding:9px 18px; border-radius:999px; border:1px solid var(--line);
+    background:var(--card); font-size:14px; cursor:pointer; color:var(--ink-soft);
+    transition:all .15s ease;
+  }
+  .tab.active{background:var(--maroon); border-color:var(--maroon); color:#fff;}
+
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;
+  }
+  .menu-cat{display:none;}
+  .menu-cat.active{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .item{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px; display:flex; flex-direction:column; gap:10px;
+  }
+  .item-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .item h3{font-size:17px; font-weight:600;}
+  .item .desc{font-size:13.5px; color:var(--ink-soft); flex-grow:1;}
+  .item .price{font-family:'Fraunces', serif; font-weight:600; color:var(--maroon-dark); font-size:16px; white-space:nowrap;}
+  .item-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:auto;}
+  .qty{display:flex; align-items:center; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .qty button{
+    background:var(--cream); border:none; width:28px; height:28px; font-size:16px; cursor:pointer; color:var(--maroon-dark);
+  }
+  .qty span{width:26px; text-align:center; font-size:14px;}
+  .add-btn{
+    background:transparent; border:1px solid var(--maroon); color:var(--maroon);
+    border-radius:8px; padding:7px 14px; font-size:13px; cursor:pointer; font-weight:500;
+    transition:background .15s ease, color .15s ease;
+  }
+  .add-btn.added{background:var(--maroon); color:#fff; border-color:var(--maroon);}
+
+  /* about */
+  .about{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+  }
+  .about-art{
+    aspect-ratio:4/3; border-radius:16px; background:var(--card); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-art svg{width:60%; height:60%;}
+  .about h2{font-size:30px; font-weight:600; margin-bottom:16px;}
+  .about p{color:var(--ink-soft); font-size:15.5px; margin-bottom:14px;}
+  .hours{margin-top:20px; border-top:1px solid var(--line); padding-top:18px;}
+  .hours-row{display:flex; justify-content:space-between; font-size:14.5px; padding:5px 0; color:var(--ink-soft);}
+  .hours-row strong{color:var(--ink); font-weight:500;}
+
+  /* contact / footer */
+  footer{background:var(--maroon-dark); color:#F3E9D7; padding:56px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px;}
+  footer h4{font-family:'Fraunces', serif; font-size:18px; margin-bottom:14px; color:#fff;}
+  footer p, footer a{color:#E7D9C1; font-size:14px; text-decoration:none; line-height:1.8;}
+  .footer-brand{font-family:'Fraunces', serif; font-size:22px; color:#fff; margin-bottom:12px;}
+  .footer-bottom{
+    margin-top:44px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.15);
+    font-size:12.5px; color:#C9B79A; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* floating cart */
+  .cart-bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    background:var(--ink); color:#fff;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; transform:translateY(120%); transition:transform .25s ease;
+  }
+  .cart-bar.show{transform:translateY(0);}
+  .cart-info{font-size:14px; display:flex; gap:16px; align-items:center;}
+  .cart-info b{color:var(--gold);}
+  .cart-send{
+    background:#25D366; color:#0B3D22; border:none; padding:11px 20px; border-radius:9px;
+    font-weight:600; font-size:14px; cursor:pointer; display:flex; align-items:center; gap:8px;
+  }
+
+  .badge-demo{
+    position:fixed; top:14px; right:-46px; z-index:60;
+    background:var(--gold); color:#3B2A0C; font-size:12px; font-weight:600;
+    padding:6px 50px; transform:rotate(45deg); box-shadow:0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  @media (max-width: 860px){
+    .hero{grid-template-columns:1fr; padding-top:40px;}
+    .hero h1{font-size:36px; max-width:none;}
+    .hero-art{order:-1; aspect-ratio:16/10;}
+    .about{grid-template-columns:1fr;}
+    .about-art{order:-1;}
+    .footer-grid{grid-template-columns:1fr; gap:28px;}
+    .nav-links{
+      position:fixed; top:64px; left:0; right:0; background:var(--cream);
+      flex-direction:column; padding:20px 24px; border-bottom:1px solid var(--line);
+      display:none; gap:16px;
+    }
+    .nav-links.open{display:flex;}
+    .menu-toggle{display:block;}
+    .menu-cat.active{grid-template-columns:1fr 1fr;}
+    .tabs{gap:8px;}
+    .tab{padding:8px 14px; font-size:13px;}
+  }
+  @media (max-width: 560px){
+    .menu-cat.active{grid-template-columns:1fr;}
+    .hero-actions{flex-direction:column; align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-art{animation:none; opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<div class="badge-demo">SAMPLE</div>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand">Hafiz <span>Sweets & Bakers</span></div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Location &amp; Hours</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a class="nav-cta" href="#menu">Order Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <div class="hero-eyebrow">Bazar Kachehri Rd, Mandi Bahauddin &nbsp;·&nbsp; 4.2★ on Google (114 reviews)</div>
+    <h1>Fresh from the oven, ordered on WhatsApp</h1>
+    <p>Cakes, mithai, biryani and bakery favourites made the same way every day. Pick what you want below and send your order straight to the shop — no calling, no waiting on hold.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#menu">
+        Browse the menu
+      </a>
+      <a class="btn-secondary" href="#contact">Visit us</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="150" fill="#8C2C3C"/>
+      <ellipse cx="200" cy="255" rx="120" ry="26" fill="#5C1A24"/>
+      <path d="M110 200 Q200 120 290 200 L280 250 Q200 280 120 250 Z" fill="#E9C77A"/>
+      <path d="M130 200 Q200 150 270 200 L262 235 Q200 258 138 235 Z" fill="#C89B3C"/>
+      <circle cx="150" cy="190" r="6" fill="#5C1A24"/>
+      <circle cx="200" cy="180" r="6" fill="#5C1A24"/>
+      <circle cx="250" cy="190" r="6" fill="#5C1A24"/>
+      <circle cx="175" cy="205" r="6" fill="#5C1A24"/>
+      <circle cx="225" cy="205" r="6" fill="#5C1A24"/>
+    </svg>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span><strong>4.2★ rated</strong> — 114 reviews on Google</span>
+    <span><strong>WhatsApp ordering</strong> — order in under a minute</span>
+    <span><strong>Bazar Kachehri Rd</strong> — Mandi Bahauddin</span>
+  </div>
+</div>
+
+<section class="section wrap" id="menu">
+  <div class="section-head">
+    <div class="kicker">Menu</div>
+    <h2>Pick your order</h2>
+    <p>Add items and quantities, then send the order on WhatsApp. The shop gets your exact order and can confirm the price and pickup time with you directly.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="meals">Biryani &amp; Meals</button>
+    <button class="tab" data-cat="cakes">Cakes</button>
+    <button class="tab" data-cat="sweets">Sweets &amp; Mithai</button>
+    <button class="tab" data-cat="bakery">Bakery &amp; Rusk</button>
+    <button class="tab" data-cat="snacks">Snacks &amp; Pastries</button>
+  </div>
+
+  <div class="menu-cat active" data-cat="meals">
+    <div class="item" data-name="Chicken Biryani (full)" data-price="450">
+      <div class="item-top"><h3>Chicken Biryani</h3><span class="price">Rs 450</span></div>
+      <div class="desc">A shop favourite — full plate, served with raita.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Chicken Fajita Pizza (medium)" data-price="750">
+      <div class="item-top"><h3>Chicken Fajita Pizza</h3><span class="price">Rs 750</span></div>
+      <div class="desc">Medium size, loaded with fajita chicken and peppers.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Panini Sandwich" data-price="280">
+      <div class="item-top"><h3>Panini Sandwich</h3><span class="price">Rs 280</span></div>
+      <div class="desc">Grilled panini, choice of chicken or veg filling.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-cat" data-cat="cakes">
+    <div class="item" data-name="Chocolate Fudge Cake (1 lb)" data-price="900">
+      <div class="item-top"><h3>Chocolate Fudge Cake</h3><span class="price">Rs 900</span></div>
+      <div class="desc">Layered chocolate sponge, fudge icing. 1 lb, serves 4-5.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Black Forest Cake (1 lb)" data-price="950">
+      <div class="item-top"><h3>Black Forest Cake</h3><span class="price">Rs 950</span></div>
+      <div class="desc">Cherry and cream, classic black forest style. 1 lb.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Custom Birthday Cake (2 lb)" data-price="1800">
+      <div class="item-top"><h3>Custom Birthday Cake</h3><span class="price">Rs 1800</span></div>
+      <div class="desc">Name and design as per request. 2 lb, needs a day's notice.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-cat" data-cat="sweets">
+    <div class="item" data-name="Gulab Jamun (1 kg)" data-price="650">
+      <div class="item-top"><h3>Gulab Jamun</h3><span class="price">Rs 650</span></div>
+      <div class="desc">Soft, syrup-soaked, made fresh each morning. Per kg.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Barfi Assortment (1 kg)" data-price="900">
+      <div class="item-top"><h3>Barfi Assortment</h3><span class="price">Rs 900</span></div>
+      <div class="desc">Mixed box — kaju, doodh, coconut barfi. Per kg.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Ladoo (1 kg)" data-price="700">
+      <div class="item-top"><h3>Besan Ladoo</h3><span class="price">Rs 700</span></div>
+      <div class="desc">Roasted gram flour, ghee, cardamom. Per kg.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-cat" data-cat="bakery">
+    <div class="item" data-name="Plain Bread (large)" data-price="140">
+      <div class="item-top"><h3>Plain Bread</h3><span class="price">Rs 140</span></div>
+      <div class="desc">Soft white loaf, large size, baked daily.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Rusk (1 pack)" data-price="180">
+      <div class="item-top"><h3>Bakery Rusk</h3><span class="price">Rs 180</span></div>
+      <div class="desc">Twice-baked, crisp, goes well with chai.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Dinner Rolls (6 pcs)" data-price="200">
+      <div class="item-top"><h3>Dinner Rolls</h3><span class="price">Rs 200</span></div>
+      <div class="desc">Soft rolls, pack of 6, good for sandwiches.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-cat" data-cat="snacks">
+    <div class="item" data-name="Chicken Patties (6 pcs)" data-price="480">
+      <div class="item-top"><h3>Chicken Patties</h3><span class="price">Rs 480</span></div>
+      <div class="desc">Flaky pastry, spiced chicken filling. Box of 6.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Veg Samosa (6 pcs)" data-price="300">
+      <div class="item-top"><h3>Veg Samosa</h3><span class="price">Rs 300</span></div>
+      <div class="desc">Crisp pastry, spiced potato filling. Box of 6.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    <div class="item" data-name="Butter Cookies (250g)" data-price="350">
+      <div class="item-top"><h3>Butter Cookies</h3><span class="price">Rs 350</span></div>
+      <div class="desc">Classic butter cookies, 250g box.</div>
+      <div class="item-bottom">
+        <div class="qty"><button class="qm">-</button><span class="qv">0</span><button class="qp">+</button></div>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap" style="justify-content:flex-start; gap:40px;">
+    <span>"Very tasty sweets — some of the best I've had" <span style="color:var(--ink-soft);">— Google review</span></span>
+    <span>"Fresh bakery items, great service" <span style="color:var(--ink-soft);">— Google review</span></span>
+  </div>
+</div>
+
+<section class="section wrap" id="about">
+  <div class="about">
+    <div>
+      <h2>Rated 4.2★ by regulars across Mandi Bahauddin</h2>
+      <p>Hafiz Sweets & Bakers on Bazar Kachehri Rd has built its name on fresh mithai, cakes and bakery items, alongside biryani and fast food that keep customers coming back — 114 reviews on Google and counting.</p>
+      <p>This site lets customers skip the trip when they just want to place an order — pick items, send them on WhatsApp, and pick up when it's ready.</p>
+      <div class="hours">
+        <div class="hours-row"><span>Daily</span><strong>8:00 AM – 11:00 PM</strong></div>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-soft); margin-top:10px;">Hours shown are approximate — please confirm exact opening time.</p>
+    </div>
+    <div class="about-art">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="90" width="140" height="80" rx="6" fill="#C89B3C"/>
+        <rect x="30" y="90" width="140" height="14" fill="#7A2331"/>
+        <path d="M40 90 L60 40 L140 40 L160 90 Z" fill="#E9C77A"/>
+        <rect x="90" y="120" width="20" height="50" fill="#5C1A24"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">Hafiz Sweets & Bakers</div>
+      <p>Bazar Kachehri Rd, Usmania Mohalla, Mandi Bahauddin, Punjab, Pakistan.<br>
+      Cakes, mithai, bakery items, biryani and fast food — order ahead or walk in.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>WhatsApp: 0313-0762290<br>
+      Phone: (0546) 502200</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Daily: 8:00 AM – 11:00 PM<br>
+      (please confirm exact opening time)</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; Hafiz Sweets & Bakers — demo site</span>
+    <span>Built by Vardah Ahmad</span>
+  </div>
+</footer>
+
+<div class="cart-bar" id="cartBar">
+  <div class="cart-info">
+    <span id="cartCount">0 items</span>
+    <span>Total: <b id="cartTotal">Rs 0</b></span>
+  </div>
+  <button class="cart-send" id="sendOrder">
+    Send order on WhatsApp
+  </button>
+</div>
+
+<script>
+  // WhatsApp number the order is sent to. Pulled from their public Facebook/Instagram
+  // "online order" contact (0313-0762290) — double-check this is still the right number
+  // before the demo goes live, in case they'd rather orders go to a different phone.
+  const OWNER_WHATSAPP = "923130762290";
+
+  // nav toggle (mobile)
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // category tabs
+  const tabs = document.querySelectorAll('.tab');
+  const cats = document.querySelectorAll('.menu-cat');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      cats.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector('.menu-cat[data-cat="' + tab.dataset.cat + '"]').classList.add('active');
+    });
+  });
+
+  // cart
+  const cart = {}; // name -> {qty, price}
+  const cartBar = document.getElementById('cartBar');
+  const cartCount = document.getElementById('cartCount');
+  const cartTotal = document.getElementById('cartTotal');
+
+  function refreshCart(){
+    let count = 0, total = 0;
+    Object.values(cart).forEach(i => { count += i.qty; total += i.qty * i.price; });
+    cartCount.textContent = count + (count === 1 ? ' item' : ' items');
+    cartTotal.textContent = 'Rs ' + total;
+    cartBar.classList.toggle('show', count > 0);
+  }
+
+  document.querySelectorAll('.item').forEach(item => {
+    const name = item.dataset.name;
+    const price = parseInt(item.dataset.price, 10);
+    const qv = item.querySelector('.qv');
+    const addBtn = item.querySelector('.add-btn');
+    let qty = 0;
+
+    item.querySelector('.qp').addEventListener('click', () => {
+      qty++; qv.textContent = qty;
+    });
+    item.querySelector('.qm').addEventListener('click', () => {
+      if (qty > 0) qty--;
+      qv.textContent = qty;
+    });
+    addBtn.addEventListener('click', () => {
+      if (qty === 0) qty = 1;
+      qv.textContent = qty;
+      cart[name] = { qty, price };
+      addBtn.textContent = 'Added';
+      addBtn.classList.add('added');
+      setTimeout(() => { addBtn.textContent = 'Add'; addBtn.classList.remove('added'); }, 900);
+      refreshCart();
+    });
+  });
+
+  document.getElementById('sendOrder').addEventListener('click', () => {
+    const lines = Object.entries(cart)
+      .filter(([_, i]) => i.qty > 0)
+      .map(([name, i]) => `- ${name} x${i.qty} (Rs ${i.qty * i.price})`);
+    if (lines.length === 0) return;
+    const total = Object.values(cart).reduce((s, i) => s + i.qty * i.price, 0);
+    const message = `Hello, I'd like to order from Hafiz Sweets & Bakers:\n${lines.join('\n')}\n\nTotal: Rs ${total}`;
+    window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
