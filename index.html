@@ -79,7 +79,7 @@
 
   /* hero */
   .hero{
-    padding:76px 0 64px;
+    padding:76px 24px 64px;
     display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
   }
   .hero-eyebrow{
@@ -120,7 +120,7 @@
   .strip strong{color:var(--ink); font-weight:600;}
 
   /* section heading */
-  .section{padding:72px 0;}
+  .section{padding:72px 24px;}
   .section-head{max-width:60ch; margin-bottom:40px;}
   .section-head .kicker{color:var(--maroon); font-size:var(--fs-1); font-weight:500; margin-bottom:8px;}
   .section-head h2{font-size:var(--fs-4); font-weight:600;}
@@ -210,6 +210,7 @@
 
   @media (max-width: 860px){
     .hero{grid-template-columns:1fr; padding-top:40px;}
+    .badge-demo{top:auto; bottom:0; left:0; right:auto; transform:none; padding:6px 14px; font-size:12px; border-radius:0 10px 0 0;}
     .hero h1{font-size:var(--fs-5); max-width:none;}
     .hero-art{order:-1; aspect-ratio:16/10;}
     .about{grid-template-columns:1fr;}
@@ -570,5 +571,21 @@
   });
 </script>
 
+<div id="notice" hidden role="region" aria-label="Storage notice" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:420px;margin-left:auto;background:#fff;color:#2a211c;border:1px solid #e3d5b8;border-radius:16px;padding:16px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 14px/1.5 'Work Sans',system-ui,sans-serif">
+  <p style="margin:0;flex:1 1 220px">This site doesn't use cookies or tracking. Nothing is sent to us until you press send on WhatsApp.</p>
+  <button id="notice-ok" type="button" style="background:#7A2331;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 14px 'Work Sans',system-ui,sans-serif;cursor:pointer">OK</button>
+</div>
+<script>
+(function () {
+  var n = document.getElementById('notice');
+  try { if (sessionStorage.getItem('hs-notice') === '1') return; } catch (e) {}
+  n.hidden = false;
+  n.style.display = 'flex';
+  document.getElementById('notice-ok').addEventListener('click', function () {
+    try { sessionStorage.setItem('hs-notice', '1'); } catch (e) {}
+    n.style.display = 'none';
+  });
+})();
+</script>
 </body>
 </html>
